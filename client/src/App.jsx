@@ -924,6 +924,7 @@ function BlogDetail() {
 }
 function Contact() {
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
   return (
     <>
       <PageHero
@@ -949,10 +950,19 @@ function Contact() {
           </div>
           <form
             className="panel enquiry-form"
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
               e.preventDefault();
-              setSent(true);
-              e.currentTarget.reset();
+              setSent(false);
+              setError("");
+              const form = e.currentTarget;
+              const payload = Object.fromEntries(new FormData(form).entries());
+              try {
+                await api.contact(payload);
+                setSent(true);
+                form.reset();
+              } catch (err) {
+                setError(err.message);
+              }
             }}
           >
             <div className="form-kicker">Book an appointment</div>
@@ -973,6 +983,7 @@ function Contact() {
               <textarea name="message" placeholder="Tell us briefly about your concern" />
             </label>
             {sent && <p className="success form-success">Thank you! Our team will contact you soon.</p>}
+            {error && <p className="error">{error}</p>}
             <button className="button primary">Send enquiry →</button>
           </form>
         </div>
