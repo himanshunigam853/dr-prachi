@@ -83,33 +83,50 @@ const digestiveProblems = [
 ];
 
 function Header({ user, onLogout }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <header>
       <div className="container nav">
-        <Link className="brand" to="/">
+        <Link className="brand" to="/" onClick={closeMenu}>
           <img className="brand-logo" src={`${import.meta.env.BASE_URL}images/dr-prachi-daga-logo.png`} alt="Dr. Prachi Daga Gastroenterologist" />
         </Link>
-        <nav>
-          <NavLink to="/">Home</NavLink>
-          <NavLink to="/about">About us</NavLink>
-          <NavLink to="/services">Services</NavLink>
-          <NavLink to="/blog">Blog</NavLink>
-          <NavLink to="/contact">Contact us</NavLink>
+        <button
+          className={`menu-toggle ${menuOpen ? "open" : ""}`}
+          type="button"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+        <nav id="primary-navigation" className={menuOpen ? "mobile-open" : ""}>
+          <NavLink to="/" onClick={closeMenu}>Home</NavLink>
+          <NavLink to="/about" onClick={closeMenu}>About us</NavLink>
+          <NavLink to="/services" onClick={closeMenu}>Services</NavLink>
+          <NavLink to="/blog" onClick={closeMenu}>Blog</NavLink>
+          <NavLink to="/contact" onClick={closeMenu}>Contact us</NavLink>
         </nav>
+        <div className={`nav-actions ${menuOpen ? "mobile-open" : ""}`}>
         {user ? (
           <>
-            <Link className="nav-cta" to="/dashboard">
+            <Link className="nav-cta" to="/dashboard" onClick={closeMenu}>
               Dashboard ↗
             </Link>
-            <button className="text-button" onClick={onLogout}>
+            <button className="text-button" onClick={() => { closeMenu(); onLogout(); }}>
               Logout
             </button>
           </>
         ) : (
-          <Link className="nav-cta" to="/login">
+          <Link className="nav-cta" to="/login" onClick={closeMenu}>
             Login ↗
           </Link>
         )}
+        </div>
       </div>
     </header>
   );
