@@ -87,7 +87,7 @@ function Header({ user, onLogout }) {
     <header>
       <div className="container nav">
         <Link className="brand" to="/">
-          <img className="brand-logo" src="/images/dr-prachi-daga-logo.png" alt="Dr. Prachi Daga Gastroenterologist" />
+          <img className="brand-logo" src={`${import.meta.env.BASE_URL}images/dr-prachi-daga-logo.png`} alt="Dr. Prachi Daga Gastroenterologist" />
         </Link>
         <nav>
           <NavLink to="/">Home</NavLink>
@@ -121,7 +121,7 @@ function Footer() {
       <div className="container footer-grid">
         <div>
           <Link className="brand footer-brand" to="/">
-            <img className="brand-logo" src="/images/dr-prachi-daga-logo.png" alt="Dr. Prachi Daga Gastroenterologist" />
+            <img className="brand-logo" src={`${import.meta.env.BASE_URL}images/dr-prachi-daga-logo.png`} alt="Dr. Prachi Daga Gastroenterologist" />
           </Link>
           <p>Thoughtful healthcare for you and your family.</p>
         </div>
