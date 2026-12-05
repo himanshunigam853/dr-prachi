@@ -234,13 +234,13 @@ p {
   display: block;
   width: calc(100% - 18px);
   height: auto;
-  aspect-ratio: 2.4 / 1;
+  aspect-ratio: 1 / 1;
   margin: 9px;
   border-radius: 11px;
   background-color: #dcefe6;
   background-image: url("/images/digestive-problems-sheet.png");
   background-repeat: no-repeat;
-  background-size: 300% 200%;
+  background-size: 300% auto;
 }
 .problem-card:nth-child(1) .problem-card-image { background-position: left top; }
 .problem-card:nth-child(2) .problem-card-image { background-position: center top; }
@@ -422,11 +422,17 @@ p {
 .feature-image {
   min-height: 440px;
   border-radius: 38% 38% 18px 38%;
-  background:
-    linear-gradient(145deg, rgba(45, 96, 79, 0.1), rgba(45, 96, 79, 0.3)),
-    url("https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1000&q=85")
-      center/cover;
   box-shadow: var(--shadow);
+}
+.hero-image {
+  background:
+    linear-gradient(145deg, rgba(45, 96, 79, 0.03), rgba(45, 96, 79, 0.12)),
+    url("/images/professional-doctor-portrait.png") center 22%/cover no-repeat;
+}
+.feature-image {
+  background:
+    linear-gradient(145deg, rgba(45, 96, 79, 0.03), rgba(45, 96, 79, 0.12)),
+    url("/images/professional-doctor-portrait.png") center 22%/cover no-repeat;
 }
 .section {
   padding: 90px 0;
@@ -965,6 +971,7 @@ p {
     margin-top: 8px;
   }
 }
+
 :root {
   --editor-border: #d9dedb;
 }
@@ -1415,7 +1422,7 @@ p {
 .gastro-service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .gastro-service-card { position: relative; min-height: 390px; overflow: hidden; padding: 0 20px 20px; border: 1px solid var(--line); border-radius: 20px; background: #fff; transition: .22s ease; }
 .gastro-service-card:hover { transform: translateY(-5px); border-color: rgba(0,143,131,.35); box-shadow: 0 16px 30px rgba(20,53,47,.1); }
-.gastro-service-image { height: 165px; margin: 0 -20px 0; border-radius: 19px 19px 0 0; background-color: #dcefe6; background-image: url("/images/gastro-services-sheet.png"); background-repeat: no-repeat; background-size: 400% 200%; box-shadow: inset 0 -18px 24px rgba(20,53,47,.08); }
+.gastro-service-image { height: 200px; margin: 0 -20px 0; border-radius: 19px 19px 0 0; background-color: #dcefe6; background-image: url("/images/gastro-services-sheet.png"); background-repeat: no-repeat; background-size: 400% auto; box-shadow: inset 0 -18px 24px rgba(20,53,47,.08); }
 .gastro-service-card:nth-child(1) .gastro-service-image { background-position: 0% 0%; }
 .gastro-service-card:nth-child(2) .gastro-service-image { background-position: 33.333% 0%; }
 .gastro-service-card:nth-child(3) .gastro-service-image { background-position: 66.667% 0%; }
@@ -2229,6 +2236,15 @@ h2 {
     grid-template-columns: 1fr;
   }
 
+  .problem-card-image {
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .gastro-service-image {
+    height: 240px;
+  }
+
   .solution-cta,
   .benefits-bottom,
   .services-bottom-cta {
@@ -2376,5 +2392,240 @@ h2 {
 
   .footer-brand .brand-logo {
     width: min(220px, 74vw);
+  }
+}
+
+/* Professional responsive type system */
+body {
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(44px, 5vw, 68px);
+  line-height: 1.06;
+}
+
+.hero h1 {
+  font-size: clamp(46px, 5.2vw, 68px);
+}
+
+.page-hero h1 {
+  font-size: clamp(42px, 4.7vw, 60px);
+}
+
+h2 {
+  font-size: clamp(32px, 3.4vw, 48px);
+  line-height: 1.12;
+}
+
+h3 {
+  line-height: 1.3;
+}
+
+h4 {
+  line-height: 1.35;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.hero p,
+.page-hero p,
+.blog-hero-content p,
+.contact-cta-copy p {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.problem-heading p,
+.solution-heading p,
+.benefits-intro > p,
+.testimonials-heading p,
+.faq-intro p,
+.section-heading p,
+.why-choose-intro p,
+.services-intro > p,
+.trust-stats-header > p,
+.contact-info-stack .contact-panel p {
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.problem-card p,
+.solution-card p,
+.benefit-item p,
+.testimonial-card p,
+.faq-item p,
+.why-card p,
+.gastro-service-card p,
+.trust-stat p,
+.article-author-card p,
+.enquiry-form > p,
+.post-row p {
+  min-height: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.article-body,
+.article-body p,
+.article-lede {
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.problem-card h3,
+.solution-card h3,
+.benefit-item h3,
+.why-card h3,
+.gastro-service-card h3,
+.post-card h3 {
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.testimonial-top strong,
+.trust-stat span {
+  font-size: 15px;
+}
+
+.nav nav,
+.button,
+.nav-cta,
+button,
+input,
+textarea,
+select {
+  font-size: 14px;
+}
+
+.panel input,
+.panel textarea,
+.auth-form input,
+.auth-form textarea,
+.enquiry-form select,
+.blog-form-modern input,
+.blog-form-modern textarea,
+.blog-form-modern select {
+  font-size: 16px;
+}
+
+.panel label,
+.auth-form label,
+.blog-form-modern label {
+  font-size: 14px;
+}
+
+.footer-grid p,
+.footer-grid a,
+.footer-grid span {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footer-bottom,
+small,
+.field-hint,
+.upload-help {
+  font-size: 12px;
+}
+
+@media (max-width: 800px) {
+  h1,
+  .hero h1 {
+    font-size: clamp(38px, 9vw, 52px);
+  }
+
+  .page-hero h1 {
+    font-size: clamp(36px, 8.5vw, 48px);
+  }
+
+  h2 {
+    font-size: clamp(30px, 7vw, 40px);
+  }
+
+  .hero p,
+  .page-hero p,
+  .blog-hero-content p,
+  .contact-cta-copy p,
+  .problem-heading p,
+  .solution-heading p,
+  .benefits-intro > p,
+  .testimonials-heading p,
+  .faq-intro p,
+  .section-heading p,
+  .why-choose-intro p,
+  .services-intro > p,
+  .trust-stats-header > p {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+}
+
+@media (max-width: 480px) {
+  body,
+  p {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  h1,
+  .hero h1 {
+    font-size: clamp(35px, 10vw, 42px);
+  }
+
+  .page-hero h1 {
+    font-size: clamp(33px, 9vw, 40px);
+  }
+
+  h2,
+  .contact-cta-copy h2,
+  .benefits-intro h2,
+  .faq-intro h2 {
+    font-size: clamp(28px, 8vw, 34px);
+  }
+
+  .problem-card p,
+  .solution-card p,
+  .benefit-item p,
+  .testimonial-card p,
+  .faq-item p,
+  .why-card p,
+  .gastro-service-card p,
+  .trust-stat p,
+  .article-author-card p,
+  .enquiry-form > p,
+  .post-row p {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .article-body,
+  .article-body p,
+  .article-lede {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .problem-card h3,
+  .solution-card h3,
+  .benefit-item h3,
+  .why-card h3,
+  .gastro-service-card h3,
+  .post-card h3 {
+    font-size: 17px;
   }
 }
