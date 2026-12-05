@@ -136,27 +136,51 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-grid">
-        <div>
+        <div className="footer-about">
           <Link className="brand footer-brand" to="/">
             <img className="brand-logo" src={`${import.meta.env.BASE_URL}images/dr-prachi-daga-logo.png`} alt="Dr. Prachi Daga Gastroenterologist" />
           </Link>
-          <p>Thoughtful healthcare for you and your family.</p>
+          <p>Personalized gastroenterology care for better digestion, lasting comfort, and a healthier everyday life.</p>
+          <div className="footer-socials" aria-label="Follow us on social media">
+            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm10.5 1.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" /></svg>
+            </a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-3.3 0-5 1.9-5 5v3H6v4h3v8h4v-8h3.3l.7-4h-4V9c0-.7.3-1 1-1Z" /></svg>
+            </a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noreferrer" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.1a3 3 0 0 0-2.1-2.2C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.9a3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.2 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9ZM9.7 15.3V8.7l6 3.3-6 3.3Z" /></svg>
+            </a>
+            <a href="https://wa.me/919876543210" target="_blank" rel="noreferrer" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.2 1.7 6L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.5 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.3-6.2-3.5-8.4Zm-8.4 18.2h-.1c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 1 1 8.2 4.6Zm5.4-7.3c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.8-1.5.1-.2.1-.4 0-.6s-.7-1.7-.9-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6 0 1.5 1.1 2.9 1.2 3.1.2.2 2.1 3.3 5.1 4.6 1.9.8 2.3.7 2.7.7.4 0 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4Z" /></svg>
+            </a>
+          </div>
         </div>
         <div>
           <h4>Explore</h4>
+          <Link to="/">Home</Link>
           <Link to="/about">About us</Link>
           <Link to="/services">Services</Link>
           <Link to="/blog">Health journal</Link>
         </div>
         <div>
+          <h4>Our care</h4>
+          <Link to="/services">Acidity & Reflux</Link>
+          <Link to="/services">IBS & Bloating</Link>
+          <Link to="/services">Liver Care</Link>
+          <Link to="/services">Digestive Wellness</Link>
+        </div>
+        <div>
           <h4>Contact</h4>
           <span>Mon – Sat · 9 AM – 7 PM</span>
-          <span>12 Green Park, New Delhi</span>
+          <span>Gomti Nagar, Lucknow</span>
           <a href="tel:+919876543210">+91 98765 43210</a>
+          <Link className="footer-appointment" to="/contact">Book an appointment →</Link>
         </div>
       </div>
       <div className="container footer-bottom">
-        © 2026 Aarogya Care Clinic <span>Thoughtful care, close to home.</span>
+        <span>© 2026 Dr. Prachi Daga. All rights reserved.</span>
+        <span>Thoughtful care, close to home.</span>
       </div>
     </footer>
   );
